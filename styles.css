@@ -1,0 +1,128 @@
+:root{
+  --bg:#0f1724; --card:#0b1220; --accent:#60a5fa; --muted:#94a3b8;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,system-ui,Arial;background:linear-gradient(180deg,#071028,#081426);color:#e6eef8}
+header{padding:18px 24px;border-bottom:1px solid rgba(255,255,255,0.04)}
+header h1{margin:0;font-size:20px}
+/* header layout for logo and title */
+.header-row{display:flex;align-items:center;gap:12px}
+.title-text h1{margin:0;font-size:22px}
+.title-text p{margin:0;font-size:13px;color:var(--muted)}
+#titleImg{width:70px;height:70px;object-fit:contain;border-radius:12px;background:transparent}
+#titleUpload{display:none}
+#btnUploadLogo{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:6px 8px;border-radius:6px}
+.title-actions{margin-left:auto}
+
+/* Responsive adjustments */
+@media (max-width: 1100px){
+  #titleImg{width:150px;height:150px}
+  .sidebar{width:260px}
+}
+@media (max-width: 800px){
+  .header-row{flex-direction:column;align-items:flex-start}
+  #titleImg{width:120px;height:120px;margin-bottom:8px}
+  .sidebar{width:100%;order:2}
+  .visual-area{order:1}
+  .container{flex-direction:column}
+  .select-wrapper{width:100%}
+  .visual-row{flex-direction:column}
+}
+.container{display:flex;height:calc(100vh - 120px)}
+.sidebar{width:320px;padding:16px;background:rgba(255,255,255,0.02);border-right:1px solid rgba(255,255,255,0.02)}
+.visual-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px}
+.canvas{width:100%;max-width:900px;height:60vh;background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(255,255,255,0.00));border-radius:10px;padding:16px;display:flex;align-items:flex-end;gap:4px;overflow:hidden;transition:all 300ms ease}
+.log{margin-top:12px;width:100%;max-width:900px;color:var(--muted);font-size:13px}
+.info-panel{width:300px;margin-left:18px;background:rgba(255,255,255,0.02);padding:12px;border-radius:10px}
+.panel-title{font-weight:700;margin-bottom:8px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tab{flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+.tab.active{background:linear-gradient(90deg,var(--accent),#34d399);color:#012}
+
+/* Focus button styling */
+#btnFocus{background:#ffd166;color:#021226}
+
+.svg-area{width:520px;padding:12px;background:rgba(255,255,255,0.01);border-radius:8px;display:flex;flex-direction:column}
+.svg-area svg{background:transparent;border-radius:8px;width:100%;height:420px;flex:0 0 auto}
+.svg-controls{margin-top:8px;display:flex;gap:6px}
+.svg-controls button{padding:6px 8px}
+.edge-preview{stroke:#f97316;stroke-width:3;stroke-dasharray:6 4}
+.visual-row{display:flex;gap:12px;align-items:flex-start}
+
+/* Guide / Help panel next to visual area */
+.guide-panel{width:300px;margin-left:12px;background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;font-size:13px}
+.guide-panel h4{margin:0 0 6px 0}
+.guide-panel p{margin:6px 0;color:var(--muted)}
+.fps-value{margin-top:6px;color:var(--muted);font-size:13px}
+
+/* make nodes and edges more visible */
+.svg-area .gnode{fill:#123;stroke:#0ea5a4;stroke-width:2}
+.svg-area line{stroke:#0ea5a4;stroke-width:2}
+
+@media (max-width: 900px){
+  .visual-row{flex-direction:column}
+  .svg-area{width:100%;max-width:100%}
+  .canvas{max-width:100%}
+  .sidebar{width:100%;order:2}
+  .visual-area{order:1}
+}
+label{display:block;margin:6px 0}
+input[type=range]{width:100%}
+.buttons{display:flex;gap:6px;margin-top:8px}
+/* allow control buttons to wrap on small screens */
+.buttons{flex-wrap:wrap}
+button{background:var(--accent);border:none;padding:8px 10px;color:#06202f;border-radius:6px;cursor:pointer}
+.svg-controls{flex-wrap:wrap}
+.svg-extra-controls{flex-wrap:wrap}
+select{width:100%;padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+/* colored sections in dropdown (visual hint) */
+/* Note: many browsers ignore option styling; we avoid white backgrounds by keeping select background transparent */
+.select-wrapper{background:rgba(255,255,255,0.02);border-radius:6px;padding:2px}
+.select-wrapper select{background:transparent}
+.select-wrapper.open{background:#000;color:#fff}
+.select-wrapper.open select{color:#fff}
+
+/* Attempt to make native select and options use dark theme when possible. Note: some browsers ignore option styling. */
+.select-wrapper select{background:#000;color:#fff;border:1px solid rgba(255,255,255,0.06)}
+.select-wrapper select option{background:#000;color:#fff}
+.select-wrapper.open select{background:#000;color:#fff}
+.select-wrapper.open select option{background:#000;color:#fff}
+
+/* remove default white dropdown arrow on some browsers */
+.select-wrapper select::-ms-expand{display:none}
+.bar{background:linear-gradient(90deg,var(--accent),#34d399);height:100%;display:flex;align-items:flex-end;justify-content:center;border-radius:3px;color:#021226;font-weight:600}
+.bar.small{height:30%}
+.bar.medium{height:60%}
+.bar.big{height:90%}
+.node{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#123;}
+.highlight{outline:3px solid rgba(96,165,250,0.32)}
+.compare{outline:3px solid rgba(245,158,11,0.28)}
+.swap{outline:3px solid rgba(239,68,68,0.28)}
+.visited{opacity:0.9;box-shadow:0 0 12px rgba(96,165,250,0.12)}
+
+@media (max-width:900px){.sidebar{display:none}.canvas{height:60vh}}
+
+/* extra controls and modal */
+.svg-extra-controls{margin-top:8px;display:flex;gap:6px;align-items:center}
+.modal{position:fixed;left:0;top:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.4)}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{background:var(--card);padding:12px;border-radius:8px}
+.modal .modal-content{max-width:520px}
+/* floating exit-focus button shown when in focus mode */
+.exit-focus{position:fixed;top:12px;right:12px;z-index:1200;background:#ff6372;color:#021226;padding:8px 10px;border-radius:8px;border:none;display:none}
+.exit-focus.show{display:block}
+
+/* select background color per section (applied to wrapper) */
+.select-sorting{background:linear-gradient(90deg,#052036,#06283b)}
+.select-graphs{background:linear-gradient(90deg,#35191a,#3b1f20)}
+.select-trees{background:linear-gradient(90deg,#0b2a22,#063b2f)}
+.modal-content input{width:80px}
+
+.svg-area .gnode{transition:fill 180ms ease, transform 120ms ease}
+.svg-area line{transition:stroke 180ms ease}
+.svg-extra-controls{margin-top:8px;display:flex;gap:6px}
+.modal-actions{margin-top:8px;display:flex;gap:8px}
+
+/* result modal tweak */
+#resultBody{color:var(--muted);margin-top:6px}
+

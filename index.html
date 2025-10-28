@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DSA Visualizer Hub</title>
+  <link rel="icon" href="OIP (1).png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <img id="titleImg" src="OIP (1).png" alt="Logo" />
+      <div class="title-text">
+        <h1>DSA Visualizer Hub ⭐</h1>
+        <p>A one-stop interactive visualizer for algorithms & data structures</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <div class="tabs">
+        <button class="tab" data-tab="searching">Searching</button>
+        <button class="tab" data-tab="graphs">Graphs</button>
+        <button class="tab" data-tab="trees">Trees</button>
+        <button class="tab" data-tab="dp">DP</button>
+      </div>
+      <div class="controls">
+        <label>Array size: <input id="sizeRange" type="range" min="5" max="80" value="30"/></label>
+        <label>Speed: <input id="speedRange" type="range" min="1" max="1000" value="200"/></label>
+        <label>FPS cap: <input id="fpsRange" type="range" min="1" max="60" value="30"/></label>
+        <div class="fps-value">FPS: <span id="fpsValue">30</span></div>
+        <div class="buttons">
+          <button id="btnGenerate">Generate</button>
+          <button id="btnPlay">▶️ Play</button>
+          <button id="btnPause">⏸️ Pause</button>
+          <button id="btnPrev">⏮️ Prev</button>
+          <button id="btnNext">⏭️ Next</button>
+          <button id="btnReset">🔁 Reset</button>
+        </div>
+      </div>
+
+      <hr />
+
+      <nav class="algos">
+        <h3>Algorithms</h3>
+        <div id="algoWrapper" class="select-wrapper select-sorting">
+        <select id="algoSelect" aria-label="Algorithm selector" title="Choose an algorithm to visualize">
+          <optgroup label="Sorting">
+            <option data-section="sorting" value="bubble">Bubble Sort</option>
+            <option data-section="sorting" value="merge">Merge Sort</option>
+            <option data-section="sorting" value="quick">Quick Sort</option>
+            <option data-section="sorting" value="selection">Selection Sort</option>
+            <option data-section="sorting" value="insertion">Insertion Sort</option>
+            <option data-section="sorting" value="heap">Heap Sort</option>
+          </optgroup>
+          <optgroup label="Searching">
+            <option data-section="sorting" value="linear">Linear Search</option>
+            <option data-section="sorting" value="binary">Binary Search</option>
+          </optgroup>
+          <optgroup label="Graphs">
+            <option data-section="graphs" value="bfs">BFS</option>
+            <option data-section="graphs" value="dfs">DFS</option>
+            <option data-section="graphs" value="dijkstra">Dijkstra</option>
+            <option data-section="graphs" value="astar">A*</option>
+          </optgroup>
+          <optgroup label="Trees">
+            <option data-section="trees" value="preorder">Preorder</option>
+            <option data-section="trees" value="inorder">Inorder</option>
+            <option data-section="trees" value="postorder">Postorder</option>
+          </optgroup>
+          <optgroup label="Other">
+            <option value="stack">Stack</option>
+            <option value="queue">Queue</option>
+            <option value="linkedlist">Linked List</option>
+            <option value="hashtable">Hashtable</option>
+            <option value="toh">Tower of Hanoi</option>
+            <option value="mst">MST (Prim)</option>
+            <option value="huffman">Huffman</option>
+          </optgroup>
+        </select>
+        </div>
+      </nav>
+    </aside>
+
+    <section class="visual-area">
+      <div class="visual-row">
+        <div id="canvas" class="canvas"></div>
+  <div id="svgArea" class="svg-area">
+          <svg id="graphSvg" width="500" height="420"></svg>
+          <div class="svg-controls"><button id="btnAddNode">Add Node</button><button id="btnAddEdge">Add Edge</button><button id="btnClearGraph">Clear</button><button id="btnSaveGraph">Save</button><button id="btnLoadGraph">Load</button><button id="btnExportGraph">Share</button></div>
+          <div class="svg-extra-controls"><label>Start:<select id="startNode"><option value="">—</option></select></label><label>Target:<select id="targetNode"><option value="">—</option></select></label></div>
+          <div class="svg-extra-controls"><label><input type="checkbox" id="directedToggle"/> Directed</label></div>
+
+      <!-- modal for edge weight editing -->
+      <div id="edgeModal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+          <label>Edge weight: <input id="edgeWeightInput" type="number" value="1"/></label>
+          <div class="modal-actions"><button id="edgeSave">Save</button><button id="edgeCancel">Cancel</button></div>
+        </div>
+      </div>
+      <!-- result modal -->
+      <div id="resultModal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <h3 id="resultTitle">Result</h3>
+            <div id="resultBody"></div>
+            <div class="modal-actions"><button id="resultClose">Close</button></div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2025 — Made by Prajjwal Maharjan</small>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
